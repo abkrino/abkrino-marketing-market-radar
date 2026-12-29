@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>برنامج عبقرينو لأدوات التسويق وتحليل السوق — ABKRINO Offline-First Suite v1.0.0</title>
+<style>
+  :root {
+    --bg-deep: #06111a;
+    --bg-side: #081723;
+    --bg-card: #0c2030;
+    --bg-elev: #10293d;
+    --bg-inp: #051018;
+    --bg-rep: #081d2b;
+    --border: #1c384e;
+    --accent: #38BDF8;
+    --teal: #2fd6bd;
+    --amber: #f4a340;
+    --txt: #f1f7fb;
+    --muted: #9fb8c8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg-deep); color: var(--txt);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Geeza Pro", "Cairo", Tahoma, sans-serif;
+    height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  header {
+    background: var(--bg-side); border-bottom: 1px solid var(--border);
+    padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .pills { display: flex; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+  .pill {
+    font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    background: rgba(47, 214, 189, 0.13); color: var(--teal); border: 1px solid rgba(47, 214, 189, 0.28);
+  }
+  .pill.acc { background: rgba(244, 163, 64, 0.15); color: var(--amber); border-color: rgba(244, 163, 64, 0.32); }
+  header h1 { margin: 0; font-size: 19px; font-weight: 800; }
+  header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .layout { flex: 1; display: grid; grid-template-columns: 320px 1fr; overflow: hidden; }
+  aside {
+    background: var(--bg-side); border-left: 1px solid var(--border);
+    padding: 14px; overflow-y: auto;
+  }
+  .tool-item {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 12px; margin-bottom: 8px; cursor: pointer; transition: 0.15s;
+  }
+  .tool-item:hover, .tool-item.active {
+    background: var(--bg-elev); border-color: var(--accent);
+  }
+  .tool-item strong { display: block; font-size: 13.5px; line-height: 1.4; }
+  .tool-item span { display: block; font-size: 11.5px; color: var(--accent); margin-top: 4px; }
+  main { padding: 20px 24px; overflow-y: auto; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 16px;
+  }
+  .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .guide-box {
+    background: var(--bg-inp); border: 1px solid var(--border); border-radius: 9px; padding: 11px;
+  }
+  .guide-box h4 { margin: 0 0 6px; font-size: 12.5px; color: var(--amber); }
+  .guide-box p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--txt); }
+  .fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .field input {
+    width: 100%; background: var(--bg-inp); color: var(--txt); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 11px; font-size: 13.5px; font-family: inherit;
+  }
+  .field input:focus { outline: none; border-color: var(--teal); }
+  .btn {
+    border: 1px solid var(--border); border-radius: 9px; padding: 10px 16px;
+    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .btn-calc { width: 100%; background: var(--teal); color: #04141d; border: none; font-size: 15px; margin-top: 12px; padding: 12px; }
+  .btn-amber { background: var(--amber); color: #05121b; border: none; }
+  .btn-ghost { background: var(--bg-elev); color: var(--teal); }
+  .report-card {
+    background: var(--bg-rep); border: 1.5px solid var(--teal); border-radius: 12px;
+    padding: 18px; display: none;
+  }
+  .report-card.show { display: block; }
+  .metric-row {
+    background: var(--bg-card); border-right: 3.5px solid var(--amber);
+    border-radius: 6px; padding: 9px 12px; margin-bottom: 7px; font-size: 13.5px; font-weight: 600;
+  }
+  footer {
+    background: var(--bg-side); border-top: 1px solid var(--border);
+    padding: 7px 18px; font-size: 11.5px; color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { max-height: 190px; border-left: none; border-bottom: 1px solid var(--border); }
+    .guide-grid, .fields-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { height: auto; overflow: visible; background: #fff; color: #0f172a; }
+    header, aside, #inputCardBox, #repActionsBar, footer { display: none !important; }
+    main { padding: 0; overflow: visible; }
+    .card, .report-card { background: #fff !important; color: #0f172a !important; border: 1.5px solid #0d9488 !important; }
+    .guide-box, .metric-row { background: #f8fafc !important; color: #0f172a !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="pills">
+      <span class="pill acc">⚡ 100% OFFLINE-FIRST • بدون كارت فكة</span>
+      <span class="pill" id="countPill"></span>
+    </div>
+    <h1>برنامج عبقرينو لأدوات التسويق وتحليل السوق</h1>
+    <p>7 أدوات لتحليل المنافسين وتجزئة السوق وبناء العرض وخطة الإعلانات (CAC/LTV) والـ OKRs — 100% أوفلاين</p>
+  </div>
+  <a href="https://www.abkrino.app/store.html?tab=free" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none;">🌐 متجر أنظمة ABKRINO</a>
+</header>
+
+<div class="layout">
+  <aside id="sidebarList"></aside>
+  <main id="mainPane">
+    <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;" id="tBadge"></div>
+    <h2 style="margin:0 0 14px;font-size:21px;" id="tTitle"></h2>
+
+    <div class="card">
+      <strong style="color:var(--teal);font-size:14.5px;">📘 دليل فهم واستخدام الأداة قبل الإدخال (بالمصري الدغري):</strong>
+      <div class="guide-grid">
+        <div class="guide-box"><h4>🛠️ بتستخدم إزاي؟</h4><p id="gHow"></p></div>
+        <div class="guide-box"><h4>🎯 بتستخدم في إيه وأمتى؟</h4><p id="gWhen"></p></div>
+        <div class="guide-box"><h4>💡 مثال عملي سريع من السوق:</h4><p id="gEx"></p></div>
+      </div>
+    </div>
+
+    <div class="card" id="inputCardBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong style="font-size:14.5px;">✍️ أدخل أرقام وبيانات نشاطك (يدعم الأرقام العربي والإنجليزي):</strong>
+        <button type="button" class="btn btn-ghost" style="color:var(--amber);padding:6px 12px;font-size:12px;" onclick="fillSample()">⚡ تعبئة مثال عملي سريع</button>
+      </div>
+      <div class="fields-grid" id="fieldsHost"></div>
+      <button type="button" class="btn btn-calc" onclick="runCalc()">📊 احسب وطلّع التقرير التشخيصي الشامل الآن</button>
+    </div>
+
+    <div class="report-card" id="reportCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <strong style="color:var(--teal);font-size:16px;">📋 التقرير التشخيصي الشامل وخطة العمل الموصى بها:</strong>
+        <span class="pill acc" id="rHealth"></span>
+      </div>
+      <div id="rMetrics"></div>
+      <h4 style="color:var(--amber);margin:12px 0 5px;font-size:13.5px;">🔍 التشخيص الجذري لحالة نشاطك:</h4>
+      <p id="rDiag" style="margin:0 0 12px;font-size:13.5px;line-height:1.75;"></p>
+      <h4 style="color:var(--teal);margin:0 0 6px;font-size:13.5px;">✅ خطة العمل التنفيذية الموصى بها (3 خطوات):</h4>
+      <ol id="rSteps" style="margin:0 0 14px;padding-right:20px;font-size:13px;line-height:1.8;"></ol>
+      <div id="repActionsBar" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-amber" onclick="window.print()">🖨️ حفظ / طباعة التقرير PDF</button>
+        <button type="button" class="btn btn-ghost" onclick="copyToAbkrino()">🤖 نسخ وإرسال التقرير لعبقرينو</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer id="statusBar">⚡ يعمل 100% أوفلاين على جهازك (0 MB سحب إنترنت) • معمارية Eco-Lite للأجهزة الخفيفة • ABKRINO Multi-OS (Windows • macOS • Linux) v1.0.0</footer>
+
+<script>
+const TOOLS = [{"id": "competitor_analysis", "badge": "فن الحرب التسويقي بدون حرق أسعار", "titleAr": "رادار تحليل المنافسين والفجوة الذكية (Competitor Gap Radar)", "titleEn": "Competitor Gap & Positioning Matrix", "howToUse": "حدد مجالك، وأكتر غلطة المنافسين بيقعوا فيها مع الزباين، والميزة العملية اللي تقدر تلتزم بيها 100%، ومتوسط سعرك.", "whenToUse": "لما تلاقي منافسين في السوق بيحرقوا أسعار وعايز تكسب الزبون الكويس من غير ما تنزل بسعرك وتخسر هامش ربحك.", "exampleAr": "شركة توريدات طبية المنافسين بيحرقوا 5% في السعر بس بيتأخروا 4 أيام في التسليم: لما بنت ميزتها على «توريد خلال 24 ساعة + فاتورة وضمان استبدال فوري» كسبت التعاقدات الكبيرة بسعرها الكامل.", "calcType": "competitor_analysis", "fields": [{"key": "sector", "label": "1. مجالك أو قطاعك في السوق", "type": "text", "default": "توريد مستلزمات تشغيل وتغليف للمطاعم والكافيهات"}, {"key": "comp_weakness", "label": "2. أكتر نقطة ضعف أو تقصير عند المنافسين حالياً", "type": "text", "default": "عدم الالتزام بمواعيد التوريد وتغير جودة الخامة من طلبية للتانية"}, {"key": "your_edge", "label": "3. الميزة الحاسمة اللي تقدر تضمنها 100%", "type": "text", "default": "ثبات الخامة بعينة معتمدة وتوريد في 24 ساعة أو خصم فوري"}, {"key": "avg_deal_egp", "label": "4. متوسط قيمة الطلبية أو التعاقد (ج.م)", "type": "number", "default": "6500"}], "steps": ["اليوم: ارفض الدخول في حرب حرق الأسعار، وحوّل نقطة ضعف المنافس إلى «ضمان مكتوب» في عرضك.", "هذا الأسبوع: اعرض على 10 عملاء متضررين من تأخير السوق تجربة طلبية أولى صغيرة لاختبار التزامك.", "خلال 30 يوم: ثبّت عقود توريد أو اشتراك شهري مع العملاء اللي لمسوا فرق الالتزام بنفسهم."]}, {"id": "market_segmentation", "badge": "مضاعفة الدخل بـ 3 باقات", "titleAr": "تجزئة شرائح السوق والتسعير الثلاثي (Market Segmentation)", "titleEn": "3-Tier Market Segmentation Pricer", "howToUse": "دخّل خدمتك الأساسية، وسعر شريحة البداية الاقتصادية، وسعر شريحة الـ VIP الشاملة، وعدد العملاء المتوقع شهرياً.", "whenToUse": "لما يكون عندك سعر واحد بس؛ فالعميل الصغير يستغلاه ويمشي، والعميل الكبير يدفع أقل بكتير من القيمة اللي كان مستعد يدفعها!", "exampleAr": "مركز خدمات رقمية قسّم عرضه لـ 3 شرائح (بداية 300 ج.م • أساسية 2,900 ج.م • شاملة VIP بـ 6,500 ج.م): فكسب ثقة المتردد وكبر متوسط العائد الشهري بـ 62%.", "calcType": "market_segmentation", "fields": [{"key": "core_service", "label": "1. المنتج أو الخدمة الأساسية", "type": "text", "default": "خدمات التسويق وأتمتة المبيعات للشركات"}, {"key": "low_budget_egp", "label": "2. سعر باقة البداية الاقتصادية لكسر التردد (ج.م)", "type": "number", "default": "600"}, {"key": "vip_budget_egp", "label": "3. سعر باقة الـ VIP المتكاملة شاملة التنفيذ (ج.م)", "type": "number", "default": "6500"}, {"key": "monthly_clients", "label": "4. إجمالي عدد العملاء المستهدف شهرياً عبر الـ 3 شرائح", "type": "number", "default": "20"}], "steps": ["اليوم: صمم 3 باقات واضحة: (باقة معاينة آمنة • باقة التشغيل الأساسية الأكثر طلباً • باقة VIP الشاملة).", "هذا الأسبوع: ميّز الباقة الوسطى بوضوح كأفضل قيمة مقابل سعر لأن 60% من المشترين بيميلوا ليها.", "خلال 30 يوم: فعّل مسار ترقية تدريجي (As You Go) ينقل عميل البداية للباقة الأساسية بعد ما يلمس النتيجة."]}, {"id": "value_prop", "badge": "مدرسة العرض الذي لا يُرفض", "titleAr": "مصمم عرض القيمة والضمان (Value Proposition Builder)", "titleEn": "Irresistible Value Proposition Designer", "howToUse": "اكتب النتيجة النهائية اللي العميل بيحلم بيها، وفي وقت قد إيه هيلمس أول خطوة، وإيه الضمان اللي يرفع المخاطرة من على كتفه.", "whenToUse": "لما تلاقي العميل فاهم منتجك بس مش متحمس يدفع دلوقتي أو بيحس إن العرض عادي شبه أي حد تاني في السوق.", "exampleAr": "بدل جملة «بنصمم مواقع»، العرض اتحول إلى «موقع شركتك شغال مربوط بواتساب في 5 أيام عمل، وبمعاينة حية قبل استلام الدفعة النهائية».", "calcType": "value_prop", "fields": [{"key": "dream_outcome", "label": "1. النتيجة النهائية الملموسة اللي العميل عايزها", "type": "text", "default": "ضبط مخازن وحسابات المحل بالكامل ومعرفة صافي الربح كل ليلة"}, {"key": "time_to_result", "label": "2. في وقت قد إيه يلمس أول نتيجة شغالة؟", "type": "text", "default": "تشغيل كامل وتدريب الكاشير خلال 24 ساعة فقط"}, {"key": "risk_reversal", "label": "3. الضمان العملي اللي يطمن قلب المشتري", "type": "text", "default": "محاكي تجربة حي مجاني + دعم فني وتحديثات مضمونة"}, {"key": "offer_price_egp", "label": "4. سعر العرض المقترح (ج.م)", "type": "number", "default": "5900"}], "steps": ["اليوم: احذف المصطلحات المعقدة من عرضك، واكتب (النتيجة + المدة الزمنية + الضمان) في جملة واحدة.", "هذا الأسبوع: ضيف «بونص سرعة» مجاني (مثل استيراد ملف الأصناف جاهز) يشيل مجهود البداية من على العميل.", "خلال 30 يوم: قارن نسبة إغلاق المبيعات بالصياغة الجديدة مقابل الصياغة القديمة."]}, {"id": "unit_economics", "badge": "خطة التسويق وصحة الحملات الممولة", "titleAr": "خطة التسويق واقتصاديات الإعلانات (Marketing Plan & CAC vs LTV)", "titleEn": "Marketing Plan & CAC vs LTV Analyzer", "howToUse": "دخّل ميزانية الإعلانات الشهرية، وعدد العملاء الفعليين اللي اشتروا من الحملة، وإجمالي صافي ربحك من العميل الواحد (شراء + تكرار).", "whenToUse": "عشان تكشف فوراً بالورقة والقلم: هل حملاتك الممولة على فيسبوك/إنستجرام/جوجل بتكسبك فعلاً وينفع تكبرها، ولا بتحرق فلوسك في صمت!", "exampleAr": "متجر صرف 6,000 ج.م إعلانات وجاب 30 مشتري وصافي ربح العميل 500 ج.م: تكلفة العميل (CAC = 200 ج.م) ونسبة الربح للتكلفة (2.5x) وصافي الربح +9,000 ج.م!", "calcType": "unit_economics", "fields": [{"key": "ad_spend_egp", "label": "1. إجمالي صرف الإعلانات في الشهر أو الحملة (ج.م)", "type": "number", "default": "6000"}, {"key": "customers_won", "label": "2. عدد العملاء اللي اشتروا ودفعوا فعلياً من الحملة", "type": "number", "default": "30"}, {"key": "net_profit_per_customer_egp", "label": "3. صافي ربحك من العميل الواحد شاملاً تكرار الشراء (ج.م)", "type": "number", "default": "550"}], "steps": ["اليوم: لا تزود ميزانية الإعلان جنيه واحد إذا كانت نسبة (LTV : CAC) أقل من 2.0x — عالج سرعة الرد والعرض أولاً.", "هذا الأسبوع: فعّل إعادة بيع (Upsell / متابعة واتساب للعملاء السابقين) لرفع قيمة العميل LTV بتكلفة إعلان صفر.", "خلال 30 يوم: لما تعدي النسبة 3.0x بثبات، زوّد ميزانية الحملة الرابحة تدريجياً بنسبة 20% كل أسبوع."]}, {"id": "ansoff", "badge": "بوصلة التوسع التسويقي الآمن", "titleAr": "مصفوفة أنسوف لاختيار مسار النمو (Ansoff Growth Matrix)", "titleEn": "Ansoff Market Expansion Planner", "howToUse": "اكتب سوقك ومنتجك الحالي، ومسار النمو المقترح (نفس السوق / شحن لمحافظات جديدة / منتج جديد)، وميزانية التجربة الأولى.", "whenToUse": "لما شغلك يستقر في منطقتك وعايز تكبر، ومحتاج تعرف أقل مسار مخاطرة وأعلى عائد تبدأ بيه التوسع.", "exampleAr": "تاجر جملة في دايرة الرمل بإسكندرية: بدل المغامرة بتصنيع صنف غريب، فتح مسار (تطوير السوق) بالشحن أونلاين لتجار البحيرة وكفر الشيخ بميزانية تجربة 5,000 ج.م وحقق 38,000 ج.م مبيعات.", "calcType": "ansoff", "fields": [{"key": "current_market", "label": "1. سوقك ومنتجك الأساسي الحالي", "type": "text", "default": "تجارة جملة مستلزمات كهربائية في إسكندرية"}, {"key": "growth_choice", "label": "2. مسار التوسع المقترح (تعميق السوق / محافظات جديدة / منتج مكمل)", "type": "text", "default": "فتح البيع والشحن لتجار المحافظات المجاورة عبر كتالوج واتساب"}, {"key": "budget_egp", "label": "3. الميزانية المرصودة لتجربة التوسع الأولى (ج.م)", "type": "number", "default": "5000"}], "steps": ["اليوم: ابدأ بتعظيم البيع لقاعدة عملائك الحاليين أولاً لأنها أسرع سيولة بصفر مخاطر.", "هذا الأسبوع: اختبر السوق أو المحافظة الجديدة بعرض محدد وسقف ميزانية صارم لمدة 14 يوم.", "خلال 30 يوم: قيّم العائد الفعلي للتجربة قبل تثبيت أي التزامات ثابتة أو إيجارات جديدة."]}, {"id": "okrs", "badge": "انضباط التارجت الربع سنوي", "titleAr": "مخطط الأهداف والنتائج التسويقية والبيعية (90-Day OKRs)", "titleEn": "90-Day Marketing & Sales OKRs", "howToUse": "اكتب هدفك الرئيسي للـ 90 يوم الجايين، والرقم الأسبوعي المطلوب تحقيقه، وعدد الأفراد المسؤولين عنه.", "whenToUse": "لما خطط التسويق والمبيعات تتكتب أول السنة بحماس وبعد أسبوعين الفريق ينساها ومحدش يبقى عارف إحنا سابقين التارجت ولا متأخرين.", "exampleAr": "شركة حددت هدف 90 يوم: رفع التعاقدات الشهرية 50% عبر نتيجة قياسية أسبوعية = 15 معاينة حية شغالة لعملاء مؤهلين موزعة على 3 أفراد (5 لكل فرد أسبوعياً).", "calcType": "okrs", "fields": [{"key": "main_objective", "label": "1. الهدف الرئيسي الحاسم للـ 90 يوم القادمة (Objective)", "type": "text", "default": "الوصول إلى 45 تعاقد شركات نشط ومستقر"}, {"key": "kr1_target", "label": "2. النتيجة الرقمية المطلوبة كل أسبوع بلا أعذار (Weekly KR)", "type": "number", "default": "15"}, {"key": "team_size", "label": "3. عدد أفراد الفريق المشاركين في التنفيذ", "type": "number", "default": "3"}], "steps": ["اليوم: حوّل الهدف العام من أمنية («عايزين نبيع أكتر») إلى رقم أسبوعي محدد لكل فرد في الفريق.", "هذا الأسبوع: اعقد مراجعة 15 دقيقة فقط كل يوم سبت الصبح لقياس الرقم المحقق مقابل المستهدف.", "خلال 30 يوم: كافئ الالتزام بالنتيجة الرقمية وعالج أي عنق زجاجة عطّل الوصول لتارجت الأسبوع."]}, {"id": "pitch_deck", "badge": "للتعاقدات الكبيرة B2B والشراكات", "titleAr": "ملخص عرض المبيعات والشراكات التنفيذي (B2B Pitch Brief)", "titleEn": "Executive B2B & Partnership Pitch Builder", "howToUse": "دخّل اسم شركتك، وأقوى إنجاز أو رقم حققته لحد دلوقتي، وهدف التوسع أو التعاقد المطلوب، وقيمة الصفقة المستهدفة.", "whenToUse": "لما تقعد مع مدير مشتريات شركة كبيرة أو شريك محتمل وعايز تعرض شغلك في دقيقتين بهيبة وأرقام واضحة بدون رغي.", "exampleAr": "شركة توريدات دخلت اجتماع مصنع بملخص من صفحة واحدة (خدمنا 85 عميل بنسبة التزام 98% وهدفنا توفير 15% من هالك التعبئة عندكم) فحصلت على أمر التوريد التجريبي في نفس الجلسة.", "calcType": "pitch_deck", "fields": [{"key": "company_name", "label": "1. اسم الشركة أو البراند", "type": "text", "default": "شركة النور للحلول الصناعية والتوريدات"}, {"key": "traction_now", "label": "2. أقوى رقم أو سابقة أعمال حققتها حتى الآن", "type": "text", "default": "خدمة 95 عميل بمبيعات شهرية مستقرة ونسبة التزام 98%"}, {"key": "growth_goal", "label": "3. القيمة المحددة اللي بتعرضها على الشريك أو العميل الكبير", "type": "text", "default": "خفض تكلفة التوريد والهالك بنسبة 15% بعقد سنوي ثابت"}, {"key": "deal_value_egp", "label": "4. القيمة المستهدفة للتعاقد أو الشراكة (ج.م)", "type": "number", "default": "120000"}], "steps": ["اليوم: اختصر عرضك التنفيذي في صفحة واحدة: (المشكلة المكلفة • حلنا المجرّب • أرقام التزامنا • خطوة البدء).", "هذا الأسبوع: ابعت الملخص لـ 5 شركات مستهدفة مع اقتراح خطوة تجربة أولى محددة المخاطر.", "خلال 30 يوم: وثّق كل قصة نجاح رقمية جديدة لأنها أقوى سلاح إقناع في صفقات الـ B2B."]}];
+let curIdx = 0;
+let latestSummary = '';
+
+function parseNum(raw, fb) {
+  if (!raw) return fb;
+  const norm = String(raw).replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]).replace(/[^0-9.\-]/g, '');
+  const v = parseFloat(norm);
+  return isNaN(v) ? fb : v;
+}
+const fmt = n => Math.round(n).toLocaleString('en-US');
+
+function computeReport(tool, inp) {
+  const ct = tool.calcType;
+  let badge = 'تشخيص تنفيذي مكتمل', metrics = [], diag = '';
+  if (ct === 'break_even') {
+    const fc = Math.max(100, parseNum(inp.fixed_costs_egp, 21000));
+    const pr = Math.max(5, parseNum(inp.unit_price_egp, 400));
+    const uc = Math.max(0, parseNum(inp.unit_cost_egp, 260));
+    const m = Math.max(1, pr - uc), pct = (m / pr) * 100;
+    const units = Math.ceil(fc / m);
+    badge = pct >= 30 ? 'هامش ربح صحي وقابل للتوسع' : 'هامش حساس يحتاج ضبط الهالك والتسعير';
+    metrics = [
+      `هامش الربح الصافي في الفاتورة/القطعة: ${fmt(m)} ج.م (${pct.toFixed(1)}%)`,
+      `نقطة التعادل الشهرية لتغطية كل المصاريف: ${fmt(units)} فاتورة (مبيعات ${fmt(units * pr)} ج.م)`,
+      `التارجت اليومي الآمن (على 26 يوم عمل): ${(units / 26).toFixed(1)} فاتورة يومياً`
+    ];
+    diag = `أي فاتورة بعد الفاتورة رقم (${fmt(units)}) في الشهر هي صافي ربح حلال يدخل خزنتك؛ وأي عجز درج أو هالك خامات غير مسجل بيرفع نقطة التعادل عليك في الخفاء!`;
+  } else if (ct === 'roi_calc') {
+    const inv = Math.max(100, parseNum(inp.investment_egp, 5900));
+    const gain = Math.max(100, parseNum(inp.monthly_saved_or_gained_egp, 4500));
+    const days = Math.max(3, Math.round((inv / gain) * 30));
+    const netYr = (gain * 12) - inv;
+    badge = days <= 60 ? 'استرداد سريع جداً وعائد مرتفع' : 'عائد استثماري موجب ومستقر';
+    metrics = [
+      `فترة استرداد تكلفة الاستثمار بالكامل: خلال ${days} يوم تشغيل فقط!`,
+      `صافي الوفر والمكسب في السنة الأولى بعد خصم التكلفة: +${fmt(netYr)} ج.م`,
+      `نسبة العائد السنوي على الاستثمار (ROI): ${fmt((netYr / inv) * 100)}%`
+    ];
+    diag = `تأجيل القرار شهر واحد معناه نزيف مستمر قدره (${fmt(gain)} ج.م)، بينما الخطوة بترجّع تمنها بالكامل في (${days} يوم).`;
+  } else if (ct === 'budget_cashflow') {
+    const cin = Math.max(0, parseNum(inp.cash_in_egp, 85000));
+    const cout = Math.max(100, parseNum(inp.cash_out_egp, 78000));
+    const ar = Math.max(0, parseNum(inp.overdue_ar_egp, 45000));
+    const res = Math.max(0, parseNum(inp.cash_reserve_egp, 40000));
+    const net = cin - cout;
+    badge = net >= 0 ? 'تدفق نقدي موجب (+)' : 'تحذير: عجز سيولة نقدية (-)';
+    metrics = [
+      `صافي التدفق النقدي الشهري الفعلي: ${net >= 0 ? '+' : ''}${fmt(net)} ج.م/شهرياً`,
+      `سيولة معطلة في مديونيات العملاء بالخارج: ${fmt(ar)} ج.م`,
+      `معامل أمان الخزنة الحالي (Cash Runway): يكفي تغطية ${(res / cout).toFixed(1)} شهر تشغيل`
+    ];
+    diag = net < 0 ? `الشركة بتصرف كاش أسرع من التحصيل! الأولوية لتحصيل المديونيات المتأخرة (${fmt(ar)} ج.م).` : `التدفق النقدي موجب، واسترداد المديونيات المتأخرة (${fmt(ar)} ج.م) يضاعف أمان الخزنة فوراً.`;
+  } else if (ct === 'customer_journey') {
+    const msgs = Math.max(5, parseNum(inp.daily_msgs, 70));
+    const delay = Math.max(1, parseNum(inp.reply_delay_min, 45));
+    const ord = Math.max(30, parseNum(inp.avg_order_egp, 250));
+    const rate = delay <= 5 ? 0.08 : (delay <= 30 ? 0.22 : 0.38);
+    const recDay = Math.max(1, Math.round(msgs * 0.15 * rate));
+    const recMo = recDay * ord * 26;
+    badge = delay > 15 ? 'تنبيه: تسريب رسائل مرتفع بسبب التأخير' : 'سرعة استجابة جيدة قابلة للأتمتة';
+    metrics = [
+      `زمن التأخير الحالي في الرد: ${fmt(delay)} دقيقة (نسبة برود الرسائل ~${fmt(rate * 100)}%)`,
+      `بيعات إضافية يمكن إنقاذها بالرد الفوري (<10 ثوانٍ): ~${recDay} بيعة يومياً`,
+      `صافي ربح شهري مسترد من نفس رسائلك الحالية: +${fmt(recMo)} ج.م/شهرياً`
+    ];
+    diag = `عندك حوالي (${fmt(recMo)} ج.م شهرياً) بتضيع في فجوة الـ ${fmt(delay)} دقيقة تأخير قبل ما تفكر تزود ميزانية الإعلانات!`;
+  } else if (ct === 'unit_economics') {
+    const sp = Math.max(100, parseNum(inp.ad_spend_egp, 6000));
+    const won = Math.max(1, parseNum(inp.customers_won, 30));
+    const ltv = Math.max(30, parseNum(inp.net_profit_per_customer_egp, 550));
+    const cac = sp / won, ratio = ltv / Math.max(1, cac), net = (won * ltv) - sp;
+    badge = ratio >= 3 ? 'حملة رابحة جداً (جاهزة للتكبير)' : (ratio >= 1.7 ? 'حملة رابحة تحتاج رفع الإغلاق' : 'خطر حرق إعلانات!');
+    metrics = [
+      `تكلفة اكتساب العميل الفعلي الواحد (CAC): ${fmt(cac)} ج.م`,
+      `معامل كفاءة الإعلان (LTV : CAC): ${ratio.toFixed(2)}x`,
+      `صافي ربح الحملة بعد خصم الإعلانات: ${net >= 0 ? '+' : ''}${fmt(net)} ج.م`
+    ];
+    diag = `أسرع رافعة لمضاعفة عائد الإعلان بدون زيادة الميزانية هي الرد الفوري في أول 10 ثوانٍ وإعادة البيع على واتساب.`;
+  } else if (ct === 'gap_analysis') {
+    const cur = Math.max(0, parseNum(inp.current_monthly_egp, 20000));
+    const trg = Math.max(cur + 500, parseNum(inp.target_monthly_egp, 50000));
+    const pps = Math.max(20, parseNum(inp.profit_per_sale_egp, 500));
+    const gap = trg - cur, mo = Math.ceil(gap / pps);
+    badge = 'خطة سد الفجوة محسوبة بدقة';
+    metrics = [
+      `الفجوة المالية الشهرية المطلوب سدها: ${fmt(gap)} ج.م/شهرياً`,
+      `إجمالي البيعات الإضافية المطلوبة شهرياً: ${fmt(mo)} بيعة`,
+      `التارجت اليومي الهادئ لسد الفجوة (26 يوم): +${(mo / 26).toFixed(1)} بيعة إضافية يومياً فقط!`
+    ];
+    diag = `تفكيك الفجوة وضح إنك محتاج (+${(mo / 26).toFixed(1)} بيعة في اليوم بس) بأتمتة المتابعة ومنع ضياع العملاء.`;
+  } else if (ct === 'fishbone') {
+    const leak = Math.max(0, parseNum(inp.monthly_leak_egp, 9500));
+    badge = leak >= 5000 ? 'نزيف تشغيلي يحتاج تدخل فوري' : 'فرصة تحسين تشغيلي مباشر';
+    metrics = [
+      `المشكلة المرصودة: ${inp.problem}`,
+      `السبب البشري: ${inp.people_cause} | نقطة العمى: ${inp.process_cause}`,
+      `تكلفة ترك المشكلة بدون حل: ~${fmt(leak)} ج.م شهرياً (${fmt(leak * 12)} ج.م سنوياً!)`
+    ];
+    diag = `تشخيص عظمة السمكة يؤكد أن التسجيل اليدوي يصنع نقطة عمى تسرّب (${fmt(leak * 12)} ج.م سنوياً) في الخفاء.`;
+  } else if (ct === 'risk_matrix') {
+    const l = Math.min(5, Math.max(1, Math.round(parseNum(inp.likelihood_1_5, 4))));
+    const im = Math.min(5, Math.max(1, Math.round(parseNum(inp.impact_1_5, 5))));
+    const loss = Math.max(0, parseNum(inp.loss_if_hit_egp, 12000));
+    const sc = l * im;
+    badge = (sc >= 15 ? 'خطر أحمر حرج' : (sc >= 8 ? 'خطر برتقالي متوسط' : 'خطر منخفض')) + ` — ${sc}/25`;
+    metrics = [
+      `الخطر محل الفحص: ${inp.risk_name}`,
+      `درجة الخطورة المركبة (الاحتمال ${l} × الأثر ${im}): ${sc} من 25`,
+      `الخسارة المتوقعة في الواقعة الواحدة: ${fmt(loss)} ج.م`
+    ];
+    diag = `تشغيل أنظمة Offline-First ونسخ احتياطي يومي مشفر يمنع شلل الشغل ويحميك من خسارة الـ (${fmt(loss)} ج.م).`;
+  } else {
+    metrics = tool.fields.map(f => `${f.label}: ${inp[f.key]}`);
+    diag = `بناءً على مدخلات (${tool.titleAr})، أقصر طريق لتحويل الخطة لمكسب حقيقي هو ربطها بمسار تشغيل يومي يُقاس بالأرقام كل أسبوع.`;
+  }
+  return { badge, metrics, diag, steps: tool.steps };
+}
+
+function selectTool(idx, autoSample) {
+  curIdx = idx;
+  const t = TOOLS[idx];
+  document.getElementById('countPill').textContent = `أدوات الحزمة: ${TOOLS.length} أداة تشخيصية`;
+  document.getElementById('sidebarList').innerHTML =
+    `<div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:10px;">اختر الأداة المطلوبة (${TOOLS.length}):</div>` +
+    TOOLS.map((item, i) => `
+      <div class="tool-item ${i === idx ? 'active' : ''}" onclick="selectTool(${i}, false)">
+        <strong>${i + 1}. ${item.titleAr}</strong>
+        <span>✦ ${item.badge}</span>
+      </div>`).join('');
+
+  document.getElementById('tBadge').textContent = `✦ ${t.badge}  |  ${t.titleEn}`;
+  document.getElementById('tTitle').textContent = t.titleAr;
+  document.getElementById('gHow').textContent = t.howToUse;
+  document.getElementById('gWhen').textContent = t.whenToUse;
+  document.getElementById('gEx').textContent = t.exampleAr;
+
+  document.getElementById('fieldsHost').innerHTML = t.fields.map((f, i) => `
+    <div class="field ${(t.fields.length % 2 === 1 && i === t.fields.length - 1) ? 'full' : ''}">
+      <label for="f_${f.key}">${f.label}</label>
+      <input id="f_${f.key}" value="${autoSample ? f.default : ''}" placeholder="${f.default}" />
+    </div>`).join('');
+
+  if (autoSample) runCalc();
+  else document.getElementById('reportCard').classList.remove('show');
+}
+
+function fillSample() {
+  const t = TOOLS[curIdx];
+  t.fields.forEach(f => { document.getElementById('f_' + f.key).value = f.default; });
+  runCalc();
+}
+
+function runCalc() {
+  const t = TOOLS[curIdx];
+  const inp = {};
+  t.fields.forEach(f => {
+    const v = (document.getElementById('f_' + f.key).value || '').trim();
+    inp[f.key] = v || f.default;
+  });
+  const rep = computeReport(t, inp);
+  document.getElementById('rHealth').textContent = rep.badge;
+  document.getElementById('rMetrics').innerHTML = rep.metrics.map(m => `<div class="metric-row">• ${m}</div>`).join('');
+  document.getElementById('rDiag').textContent = rep.diag;
+  document.getElementById('rSteps').innerHTML = rep.steps.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('reportCard').classList.add('show');
+  latestSummary = `[تقرير ${t.titleAr}]\n• التقييم: ${rep.badge}\n• ${rep.metrics.join('\n• ')}\n• التشخيص: ${rep.diag}`;
+}
+
+function copyToAbkrino() {
+  if (!latestSummary) runCalc();
+  if (navigator.clipboard) navigator.clipboard.writeText(latestSummary).catch(() => {});
+  document.getElementById('statusBar').textContent = '📋 تم نسخ ملخص التقرير للحافظة! جاري فتح استوديو عبقرينو...';
+  window.open('https://www.abkrino.app/planning.html?tool=' + TOOLS[curIdx].id, '_blank');
+}
+
+selectTool(0, true);
+</script>
+</body>
+</html>
