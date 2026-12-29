@@ -1,57 +1,42 @@
-# برنامج عبقرينو لأدوات التسويق وتحليل السوق (`abkrino-marketing-market-radar.exe`)
+# برنامج عبقرينو لأدوات التسويق وتحليل السوق (`abkrino-marketing-market-radar.exe` — `v1.1.0`)
 
-> **إصدار مجاني ومفتوح المصدر (`MIT License`) من منظومة [ABKRINO](https://www.abkrino.app/store.html)** — يعمل **100% أوفلاين (`Offline-First` — «بدون كارت فكة»)** بمعمارية **`Eco-Lite`** فائقة الخفة على جميع أجهزة Windows (حتى أجهزة `2GB RAM`).
+> **إصدار استشاري مجاني ومفتوح المصدر (`MIT License`) من منظومة [ABKRINO](https://www.abkrino.app/store.html)** — يعمل **100% أوفلاين (`Offline-First` — «بدون كارت فكة»)** بمعمارية **`Eco-Lite`** فائقة الخفة على جميع أجهزة Windows وmacOS وLinux.
 
-![واجهة البرنامج](assets/preview.png)
+![واجهة البرنامج والتقرير الاستشاري](assets/preview.png)
 
 ---
 
+## 💻 التحميل المباشر للأنظمة الثلاثة (`Windows .EXE (ZIP)` • `macOS .DMG` • `Linux`)
 
-## 💻 التحميل المباشر للأنظمة الثلاثة (`Windows` • `macOS` • `Linux`)
-
-| نظام التشغيل | صيغة الحزمة الرسمية | رابط التحميل المباشر (`Release v1.0.0`) |
+| نظام التشغيل | صيغة الحزمة الرسمية | رابط التحميل المباشر (`Release`) |
 |:---|:---|:---|
-| 🪟 **Windows (7 / 8 / 10 / 11)** | Native `.EXE` (`Eco-Lite < 100 KB`) | [تحميل `abkrino-marketing-market-radar.exe`](https://github.com/abkrino/abkrino-marketing-market-radar/releases/download/v1.0.0/abkrino-marketing-market-radar.exe) |
-| 🍎 **macOS (Apple Silicon & Intel)** | Universal `.DMG` (`arm64 + x86_64`) | [تحميل `abkrino-marketing-market-radar-macos-universal.dmg`](https://github.com/abkrino/abkrino-marketing-market-radar/releases/download/v1.0.0/abkrino-marketing-market-radar-macos-universal.dmg) |
-| 🐧 **Linux (Ubuntu / Fedora / Arch)** | Portable `.AppImage` & `.DEB` | [تحميل `abkrino-marketing-market-radar-linux-x86_64.AppImage`](https://github.com/abkrino/abkrino-marketing-market-radar/releases/download/v1.0.0/abkrino-marketing-market-radar-linux-x86_64.AppImage) · [`.deb`](https://github.com/abkrino/abkrino-marketing-market-radar/releases/download/v1.0.0/abkrino-marketing-market-radar-linux.deb) |
-
-> **ملاحظة لمستخدمي macOS:** عند فتح النسخة المفتوحة المصدر لأول مرة، اضغط بزر الماوس الأيمن (`Right-Click / Control-Click`) على التطبيق واختر **`Open`** لتجاوز تنبيه Gatekeeper، وسيعمل فوراً 100% أوفلاين.
+| 🪟 **Windows (7 / 8 / 10 / 11)** | حزمة مضغوطة `.ZIP` بداخلها برنامج `.EXE` المباشر | [تحميل `abkrino-marketing-market-radar-windows-x64.zip`](https://api.abkrino.app/downloads/free-suites/abkrino-marketing-market-radar-windows-x64.zip) |
+| 🍎 **macOS (Apple Silicon & Intel)** | Universal `.DMG` (`arm64 + x86_64`) | [تحميل `abkrino-marketing-market-radar-macos-universal.dmg`](https://api.abkrino.app/downloads/free-suites/abkrino-marketing-market-radar-macos-universal.dmg) |
+| 🐧 **Linux (Ubuntu / Fedora / Arch)** | `.DEB` & Portable `.AppImage` | [تحميل `abkrino-marketing-market-radar-linux.deb`](https://api.abkrino.app/downloads/free-suites/abkrino-marketing-market-radar-linux.deb) · [`.AppImage`](https://api.abkrino.app/downloads/free-suites/abkrino-marketing-market-radar-linux-x86_64.AppImage) |
 
 ---
 
-## ✨ مميزات الحزمة (`v1.0.0`)
-- **📘 شرح وافٍ بالمصري الدغري قبل الاستخدام:** كل أداة تشرح بوضوح قبل إدخال أي رقم: **(بتستخدم إزاي؟ • بتستخدم في إيه وأمتى؟ • مثال عملي سريع من السوق المصري)**.
-- **📊 تقرير تشخيصي شامل بعد الاستخدام:** مؤشرات رقمية دقيقة بالجنيه المصري + التشخيص الجذري + خطة عمل تنفيذية من 3 خطوات.
-- **🖨️ تصدير وطباعة التقرير PDF + إرسال لعبقرينو:** إمكانية حفظ التقرير كملف `PDF` أو نسخه بضغطة زر لمناقشته مع مستشار الأعمال الذكي **عبقرينو**.
-- **⚡ خفيف وفوري (`< 250 KB` ملف `.EXE` مستقل):** مبني بلغة `C# / WPF` الأصلية على ويندوز بدون الحاجة لتثبيت Python أو Node.js أو استهلاك رام عالي.
+## ✨ مميزات الإصدار الاستشاري (`v1.1.0`)
+- **🛡️ فحص وتحقق صارم من المدخلات (`Strict Input Validation`):** يمنع الحساب على خانات فارغة أو نصوص في خانات الأرقام أو قيم خارج النطاق المحاسبي المنطقي مع تنبيه واضح باللون الأحمر.
+- **📊 تقارير استشارية تنفيذية شاملة لكل أداة:** تضم **(الرقم المرجعي • مؤشر الصحة من 100 • الملخص التنفيذي • 4 بطاقات KPIs بالمقارنة مع معيار السوق • جدول تحليلي ومصفوفة سيناريوهات متعددة الأعمدة • رادار التحذيرات الحرجة • وخارطة طريق تنفيذية مخصصة من 3 مراحل)**.
+- **🖨️ طباعة وتصدير تقرير استشاري A4 (`PDF / HTML`) + إرسال لعبقرينو.**
+- **⚡ ملف `.EXE` أصلي فائق الخفة (`< 160 KB`):** مغلّف داخل ملف مضغوط `.ZIP` لتحميل سلس وفوري بدون تحذيرات المتصفح.
 
 ---
 
-## 🧰 الأدوات المدمجة داخل البرنامج (7 أدوات)
+## 🧰 الأدوات الاستشارية المدمجة داخل البرنامج (7 أدوات)
 
-| # | الأداة التشخيصية | التخصص |
+| # | الأداة التشخيصية | المنهجية القياسية المعتمدة |
 |:-:|:---|:---|
-| 1 | **رادار تحليل المنافسين والفجوة الذكية (Competitor Gap Radar)** (`Competitor Gap & Positioning Matrix`) | فن الحرب التسويقي بدون حرق أسعار |
-| 2 | **تجزئة شرائح السوق والتسعير الثلاثي (Market Segmentation)** (`3-Tier Market Segmentation Pricer`) | مضاعفة الدخل بـ 3 باقات |
-| 3 | **مصمم عرض القيمة والضمان (Value Proposition Builder)** (`Irresistible Value Proposition Designer`) | مدرسة العرض الذي لا يُرفض |
-| 4 | **خطة التسويق واقتصاديات الإعلانات (Marketing Plan & CAC vs LTV)** (`Marketing Plan & CAC vs LTV Analyzer`) | خطة التسويق وصحة الحملات الممولة |
-| 5 | **مصفوفة أنسوف لاختيار مسار النمو (Ansoff Growth Matrix)** (`Ansoff Market Expansion Planner`) | بوصلة التوسع التسويقي الآمن |
-| 6 | **مخطط الأهداف والنتائج التسويقية والبيعية (90-Day OKRs)** (`90-Day Marketing & Sales OKRs`) | انضباط التارجت الربع سنوي |
-| 7 | **ملخص عرض المبيعات والشراكات التنفيذي (B2B Pitch Brief)** (`Executive B2B & Partnership Pitch Builder`) | للتعاقدات الكبيرة B2B والشراكات |
-
----
-
-## 🚀 التشغيل السريع وبناء الكود المصدري (`Build from Source`)
-
-1. **التشغيل المباشر:** حمّل ملف [`abkrino-marketing-market-radar.exe`](abkrino-marketing-market-radar.exe) وشغّله مباشرة على أي نظام `Windows 7 / 8 / 10 / 11` (لا يحتاج إنترنت أو تثبيت).
-2. **إعادة البناء من الكود المصدري (`Zero External Dependencies`):**
-   ```bat
-   build.bat
-   ```
-   *(يستخدم مترجم `csc.exe` المدمج افتراضياً في كل أنظمة ويندوز بدون أي مكتبات خارجية).*
+| 1 | **رادار تحليل المنافسين ودرع حماية الهامش (Competitor Gap Radar)** (`Competitor Gap & Price-War Margin Shield`) | `Blue Ocean Value-Gap Positioning & Price-Cut Margin Erosion Math` |
+| 2 | **تجزئة شرائح السوق والتسعير الثلاثي الذكي (3-Tier Pricing)** (`3-Tier Market Segmentation & Price Anchoring Engine`) | `Behavioral Price Anchoring (Good • Better • Best Tier Economics)` |
+| 3 | **مصمم عرض القيمة الذي لا يُرفض (Value Proposition Equation)** (`Value Equation & Offer Conversion Architect`) | `Value Equation (Dream Outcome × Perceived Likelihood ÷ Time Delay × Effort)` |
+| 4 | **اقتصاديات الإعلانات وتكلفة اكتساب العميل (CAC vs LTV & ROAS)** (`Ad Unit Economics, CAC:LTV & Scaling Readiness Engine`) | `Unit Economics (CAC • LTV • LTV:CAC Ratio • Payback & Net Ad Contribution)` |
+| 5 | **مصفوفة أنسوف لاختيار مسار التوسع الأعلى عائداً (Ansoff Matrix)** (`Ansoff Growth & Expansion Risk-Return Analyzer`) | `Igor Ansoff 4-Quadrant Growth Risk-Adjusted ROI Matrix` |
+| 6 | **مخطط الأهداف والنتائج القياسية الربع سنوي (90-Day OKRs)** (`90-Day OKR Execution & Team Quota Decomposer`) | `Intel / Google OKR (Objectives & Key Results) 12-Week Cadence` |
+| 7 | **مهندس عرض المبيعات التنفيذي وصفقات الشركات (B2B Pitch ROI)** (`Executive B2B Proposal & Client ROI Builder`) | `Consultative B2B Value-Based Proposal & Client Payback Structure` |
 
 ---
 
 ## 📄 الترخيص (`License`)
 مرخّص بموجب رخصة **MIT Open-Source License** — مقدم من **ABKRINO (`Eng. Mahmoud Mansour — AI & Automation Solutions Architect`)**.
-- 🌐 متجر الأنظمة والبرامج: https://www.abkrino.app/store.html
